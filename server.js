@@ -35,11 +35,9 @@ function sendFile(res, filePath) {
 }
 
 const server = http.createServer((req, res) => {
-  // Required headers for SharedArrayBuffer in browsers (COOP/COEP)
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
   res.setHeader('Cross-Origin-Embedder-Policy', 'require-corp');
-
-  // Normalize URL to file path
+  
   let pathname = decodeURIComponent(new URL(req.url, `http://${req.headers.host}`).pathname);
   if (pathname === '/') pathname = '/index.html';
   const safePath = path.normalize(path.join(ROOT, pathname));

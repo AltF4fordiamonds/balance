@@ -5,7 +5,6 @@ let worker2;
 let running = false;
 
 function init(startValue = 1000) {
-    // If already initialized, reset first
     reset();
 
     sharedBuffer = new SharedArrayBuffer(4);
@@ -25,7 +24,6 @@ function init(startValue = 1000) {
 }
 
 function onWorkerMessage(msg) {
-    // Keep UI responsive by reading the shared buffer when any worker reports update
     document.getElementById("balance").textContent = balance ? balance[0] : "—";
     document.getElementById("status").textContent = msg.data || "update";
 }
@@ -39,18 +37,14 @@ function start(useAtomics) {
     running = true;
     setButtonsEnabled(false);
 
-    // Send many messages; minimal payload
     for (let i = 0; i < it; i++) {
         worker1.postMessage({ type: "withdraw", amount: 1, lock: useAtomics });
         worker2.postMessage({ type: "deposit", amount: 1, lock: useAtomics });
     }
 
-    // Re-enable after a short timeout to allow workers to process messages
-    // (workers will still run; this keeps the demo simple)
     setTimeout(() => {
         running = false;
         setButtonsEnabled(true);
-        // final read
         document.getElementById("balance").textContent = balance[0];
         document.getElementById("status").textContent = "done";
     }, 500);
@@ -76,17 +70,13 @@ function setButtonsEnabled(enabled) {
     document.getElementById("btnReset").disabled = !enabled && running;
 }
 
-// Wire UI
 document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("btnNoLock").addEventListener("click", startNoLock);
     document.getElementById("btnWithLock").addEventListener("click", startWithLock);
     document.getElementById("btnReset").addEventListener("click", () => {
         reset();
-        // reset startValue display
         document.getElementById("startValue").value = 1000;
     });
-
-    // initial UI state
     setButtonsEnabled(true);
     document.getElementById("balance").textContent = "—";
 });
