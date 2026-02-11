@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="bg">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Balance — Workers demo</title>
+	<style>
+		body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:24px}
+		.panel{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+		button{padding:8px 12px}
+		#balance{font-weight:700;margin-left:8px}
+		input{padding:6px}
+	</style>
+</head>
+<body>
+	<h1>Balance (workers demo)</h1>
+
+	<div class="panel">
+		<div>Balance:</div>
+		<div id="balance">—</div>
+	</div>
+
+	<div class="panel">
+		<label>Iterations: <input id="iterations" type="number" value="1000" min="1" style="width:100px" /></label>
+		<label>Start value: <input id="startValue" type="number" value="1000" style="width:100px" /></label>
+	</div>
+
+	<div class="panel">
+		<button id="btnNoLock">Start — No Lock (race)</button>
+		<button id="btnWithLock">Start — With Atomics (locked)</button>
+		<button id="btnReset">Reset</button>
+	</div>
+
+	<div class="panel">
+		<div>Worker messages:</div>
+		<div id="status">idle</div>
+	</div>
+
+	<script src="main.js"></script>
+</body>
+</html>
